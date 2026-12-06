@@ -31,24 +31,6 @@ GutTAVI/
 
 ## Microbiota
 
-### Which output belongs to which figure
-
-All files below come from `01_microbiome/GutTAVI_16S_analysis.R` and are written to `results/microbiome/`.
-
-| Manuscript item | Content | Output file |
-|---|---|---|
-| Figure 2A | Paired alpha diversity, 4 metrics | `AlphaDiversity/Paired/Paired_Alpha_4Panel.pdf` |
-| Figure 2B | Per-patient ΔChao1 | `DeltaAnalysis/Delta_Chao1_Waterfall.pdf` |
-| Figure 2C | Paired Bray-Curtis PCoA, PERMANOVA with permutations within patient | `BetaDiversity/Paired/PCoA_Paired_Spaghetti.pdf` |
-| Figure S1A, S1B | Chao1 and observed ASVs, all samples | `AlphaDiversity/Alpha_Chao1_ViolinBox.pdf`, `Alpha_Observed_ViolinBox.pdf` |
-| Figure S2A–C | Per-patient ΔShannon, ΔSimpson, ΔObserved | `DeltaAnalysis/Delta_{Shannon,Simpson,Observed}_Waterfall.pdf` |
-| Figure S3 | Bray-Curtis PCoA, all samples | `BetaDiversity/PCoA_BC_Group.pdf` |
-| Figure S4 | Within- vs between-patient Bray-Curtis distance | `BetaDiversity/Paired/Within_vs_Between_Distance.pdf` |
-| Alpha-diversity table | Paired Wilcoxon signed-rank tests, n = 38 pairs | `AlphaDiversity/Paired/Paired_Alpha_Diversity_Tests.csv` |
-| PERMANOVA table (16S rows) | Unpaired and within-patient PERMANOVA | `BetaDiversity/PERMANOVA_BC_Group_unpaired.csv`, `BetaDiversity/Paired/PERMANOVA_BC_paired_within_patient.csv` |
-| Methods, differential abundance | MaAsLin3, `~ Group + (1 \| studyid)` | `Taxonomy/MaAsLin3/{Genus,Species}_Paired/` |
-| Genus table for the functional-guild analysis | Genus-level relative abundance (%) per sample | `RelativeAbundance/RelAbundance_Genus_with_Metadata.csv` |
-
 ### From reads to an ASV table (optional)
 
 The two `.qza` files in `data/` are the output of this step, so you can skip it. To rerun it, download the reads from ENA, put them in `fastq/`, set the paths at the top of `00_preprocessing/run_pb16s_nf.sh` and submit it. The script runs PacBio's [HiFi-16S-workflow](https://github.com/PacificBiosciences/HiFi-16S-workflow) (cutadapt primer removal, DADA2 denoising in QIIME 2, VSEARCH taxonomy against GTDB, Naive Bayes classifier skipped).
@@ -60,7 +42,7 @@ The two `.qza` files in `data/` are the output of this step, so you can skip it.
 Rscript 01_microbiome/GutTAVI_16S_analysis.R
 ```
 
-Packages: phyloseq, biomformat, microbiome, Maaslin3 (Bioconductor); vegan, permute, ggplot2, ggrepel, patchwork, dplyr, tidyr (CRAN). [qiime2R](https://github.com/jbisanz/qiime2R) is used if it is installed, otherwise `R/qza_utils.R` reads the `.qza` files directly; both give the same tables. On one CPU core the run takes about 5 minutes, most of it in the genus, species and ASV relative-abundance export; MaAsLin3 adds about a minute (set `run_maaslin3 <- FALSE` at the top of the script to skip it).
+Figures and tables are written to `results/microbiome/`. Packages: phyloseq, biomformat, microbiome, Maaslin3 (Bioconductor); vegan, permute, ggplot2, ggrepel, patchwork, dplyr, tidyr (CRAN). [qiime2R](https://github.com/jbisanz/qiime2R) is used if it is installed, otherwise `R/qza_utils.R` reads the `.qza` files directly; both give the same tables. On one CPU core the run takes about 5 minutes, most of it in the genus, species and ASV relative-abundance export; MaAsLin3 adds about a minute (set `run_maaslin3 <- FALSE` at the top of the script to skip it).
 
 Analysis choices:
 
