@@ -42,7 +42,7 @@ The two `.qza` files in `data/` are the output of this step, so you can skip it.
 Rscript 01_microbiome/GutTAVI_16S_analysis.R
 ```
 
-Figures and tables are written to `results/microbiome/`. Packages: phyloseq, biomformat, microbiome, Maaslin3 (Bioconductor); vegan, permute, ggplot2, ggrepel, patchwork, dplyr, tidyr (CRAN). [qiime2R](https://github.com/jbisanz/qiime2R) is used if it is installed, otherwise `R/qza_utils.R` reads the `.qza` files directly; both give the same tables. On one CPU core the run takes about 5 minutes, most of it in the genus, species and ASV relative-abundance export; MaAsLin3 adds about a minute (set `run_maaslin3 <- FALSE` at the top of the script to skip it).
+Figures and tables are written to `results/microbiome/`. Packages: phyloseq, biomformat, Maaslin3 (Bioconductor); vegan, permute, ggplot2, ggrepel, patchwork, dplyr, tidyr (CRAN). [qiime2R](https://github.com/jbisanz/qiime2R) is used if it is installed, otherwise `R/qza_utils.R` reads the `.qza` files directly; both give the same tables. On one CPU core the run takes about 5 minutes, most of it in the genus, species and ASV relative-abundance export; MaAsLin3 adds about a minute (set `run_maaslin3 <- FALSE` at the top of the script to skip it).
 
 Analysis choices:
 
