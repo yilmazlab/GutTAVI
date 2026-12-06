@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the paper and this repository."
+title: "GutTAVI: gut microbiota and serum cytokines before and after TAVI"
+type: software
+license: MIT
+repository-code: "https://github.com/yilmazlab/GutTAVI"
+authors:
+  - family-names: Yilmaz
+    given-names: Bahtiyar
+    affiliation: "University of Bern"
+keywords:
+  - TAVI
+  - aortic stenosis
+  - gut microbiome
+  - full-length 16S rRNA
+  - PacBio Kinnex
